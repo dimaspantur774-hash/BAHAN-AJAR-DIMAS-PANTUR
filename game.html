@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id"> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game -Media Informatika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset dan base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #4C585B;
+      background: linear-gradient(to bottom, #F4EDD3, #A5BFCC);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header dan Navigasi */
+    header {
+      background-color: #F9F3EF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4C585B;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav a:hover {
+      background-color: #A5BFCC;
+      color: #F9F3EF;
+      transform: scale(1.05);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .game-section {
+      background-color: #F9F3EF;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .game-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #4C585B;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .game-description {
+      font-size: 1.1rem;
+      color: #7E99A3;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .quiz-selection {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-btn {
+      background-color: #4C585B;
+      color: #F9F3EF;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .quiz-btn:hover {
+      background-color: #7E99A3;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .quiz-btn.active {
+      background-color: #2C3E50;
+      transform: scale(1.05);
+    }
+
+    .quiz-container {
+      margin-bottom: 2rem;
+      display: none;
+    }
+
+    .quiz-container.active {
+      display: block;
+    }
+
+    .question {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #4C585B;
+      margin-bottom: 1rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .option {
+      background-color: #A5BFCC;
+      color: #F9F3EF;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .option:hover {
+      background-color: #7E99A3;
+      transform: scale(1.02);
+    }
+
+    .option.correct {
+      background-color: #4CAF50;
+    }
+
+    .option.incorrect {
+      background-color: #F44336;
+    }
+
+    .score {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #4C585B;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .game-button {
+      background-color: #4C585B;
+      color: #F9F3EF;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-button:hover {
+      background-color: #7E99A3;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #F9F3EF;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #7E99A3;
+      border-top: 1px solid #A5BFCC;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      .game-title {
+        font-size: 1.5rem;
+      }
+
+      .quiz-selection {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="absensi.php">🧾 Absensi</a></li>
+        <li><a href="tujuan.html">🎯 Tujuan Pembelajaran</a></li>
+        <li><a href="materi.html">📘 Materi</a></li>
+        <li><a href="tugas.html">🧩 Tugas</a></li>
+        <li><a href="game.html">🎮 Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="game-section">
+      <h2 class="game-title">🎮 Game Interaktif: Quiz Sistem Komputer & Jaringan</h2>
+      <p class="game-description">
+        Pilih jenis quiz yang ingin Anda mainkan, lalu uji pengetahuan Anda tentang perangkat keras, perangkat lunak, dan jaringan komputer!
+      </p>
+
+      <div class="quiz-selection">
+        <button class="quiz-btn" id="quiz1-btn">📟 Quiz Sistem Komputer</button>
+        <button class="quiz-btn" id="quiz2-btn">🌐 Quiz Jaringan Komputer</button>
+      </div>
+
+      <!-- Quiz Sistem Komputer -->
+      <div class="quiz-container" id="quiz1-container">
+        <div class="question" id="question1">Pertanyaan akan muncul di sini.</div>
+        <div class="options" id="options1"></div>
+        <div class="score" id="score1">Skor: 0</div>
+        <div class="controls">
+          <button class="game-button" id="next-btn1" style="display: none;">Pertanyaan Selanjutnya</button>
+          <button class="game-button" id="restart-btn1" style="display: none;">Mulai Ulang</button>
+        </div>
+        <button class="game-button" id="start-btn1">Mulai Quiz Sistem Komputer</button>
+      </div>
+
+      <!-- Quiz Jaringan Komputer -->
+      <div class="quiz-container" id="quiz2-container">
+        <div class="question" id="question2">Pertanyaan akan muncul di sini.</div>
+        <div class="options" id="options2"></div>
+        <div class="score" id="score2">Skor: 0</div>
+        <div class="controls">
+          <button class="game-button" id="next-btn2" style="display: none;">Pertanyaan Selanjutnya</button>
+          <button class="game-button" id="restart-btn2" style="display: none;">Mulai Ulang</button>
+        </div>
+        <button class="game-button" id="start-btn2">Mulai Quiz Jaringan Komputer</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 | Media Pembelajaran Informatika - Sistem Komputer & Jaringan Komputer internet by Thomas Pantur</p>
+  </footer>
+
+  <script>
+    // Kumpulan pertanyaan untuk Quiz Sistem Komputer
+    const questionsSistemKomputer = [
+      {
+        question: "Apa yang dimaksud dengan hardware?",
+        options: ["Perangkat lunak", "Perangkat keras fisik", "Program aplikasi", "Sistem operasi"],
+        answer: 1
+      },
+      {
+        question: "Contoh perangkat keras input adalah?",
+        options: ["Monitor", "Keyboard", "Printer", "Speaker"],
+        answer: 1
+      },
+      {
+        question: "Apa fungsi utama CPU?",
+        options: ["Menyimpan data", "Memproses data", "Menampilkan gambar", "Mencetak dokumen"],
+        answer: 1
+      },
+      {
+        question: "Apa yang dimaksud dengan software?",
+        options: ["Perangkat keras", "Program dan instruksi", "Komponen fisik", "Kabel dan konektor"],
+        answer: 1
+      },
+      {
+        question: "Contoh software sistem adalah?",
+        options: ["Microsoft Word", "Windows OS", "Google Chrome", "Adobe Photoshop"],
+        answer: 1
+      }
+    ];
+
+    // Kumpulan pertanyaan untuk Quiz Jaringan Komputer
+    const questionsJaringanKomputer = [
+      {
+        question: "Apa kepanjangan dari LAN?",
+        options: ["Local Area Network", "Large Area Network", "Local Access Network", "Large Access Network"],
+        answer: 0
+      },
+      {
+        question: "Perangkat yang digunakan untuk menghubungkan jaringan komputer adalah?",
+        options: ["CPU", "Router", "Monitor", "Keyboard"],
+        answer: 1
+      },
+      {
+        question: "Protokol yang digunakan untuk mengirim email adalah?",
+        options: ["HTTP", "FTP", "SMTP", "TCP/IP"],
+        answer: 2
+      },
+      {
+        question: "Apa fungsi firewall dalam jaringan?",
+        options: ["Mempercepat koneksi", "Menyimpan data", "Melindungi dari ancaman luar", "Mencetak dokumen"],
+        answer: 2
+      },
+      {
+        question: "Wi-Fi menggunakan teknologi nirkabel berbasis?",
+        options: ["Kabel tembaga", "Sinyal radio", "Kabel fiber optik", "Gelombang suara"],
+        answer: 1
+      }
+    ];
+
+    // Variabel untuk Quiz Sistem Komputer
+    let currentQuestionIndex1 = 0;
+    let score1 = 0;
+    let selectedOption1 = null;
+
+    // Variabel untuk Quiz Jaringan Komputer
+    let currentQuestionIndex2 = 0;
+    let score2 = 0;
+    let selectedOption2 = null;
+
+    // Elemen DOM untuk Quiz Sistem Komputer
+    const questionEl1 = document.getElementById('question1');
+    const optionsEl1 = document.getElementById('options1');
+    const scoreEl1 = document.getElementById('score1');
+    const nextBtn1 = document.getElementById('next-btn1');
+    const restartBtn1 = document.getElementById('restart-btn1');
+    const startBtn1 = document.getElementById('start-btn1');
+    const quiz1Container = document.getElementById('quiz1-container');
+
+    // Elemen DOM untuk Quiz Jaringan Komputer
+    const questionEl2 = document.getElementById('question2');
+    const optionsEl2 = document.getElementById('options2');
+    const scoreEl2 = document.getElementById('score2');
+    const nextBtn2 = document.getElementById('next-btn2');
+    const restartBtn2 = document.getElementById('restart-btn2');
+    const startBtn2 = document.getElementById('start-btn2');
+    const quiz2Container = document.getElementById('quiz2-container');
+
+    // Tombol pilihan quiz
+    const quiz1Btn = document.getElementById('quiz1-btn');
+    const quiz2Btn = document.getElementById('quiz2-btn');
+
+    // Fungsi untuk memilih quiz
+    function selectQuiz(quizNumber) {
+      // Sembunyikan semua quiz container
+      quiz1Container.classList.remove('active');
+      quiz2Container.classList.remove('active');
+      
+      // Hapus status aktif dari semua tombol
+      quiz1Btn.classList.remove('active');
+      quiz2Btn.classList.remove('active');
+      
+      // Tampilkan quiz yang dipilih
+      if (quizNumber === 1) {
+        quiz1Container.classList.add('active');
+        quiz1Btn.classList.add('active');
+        resetQuiz1();
+      } else {
+        quiz2Container.classList.add('active');
+        quiz2Btn.classList.add('active');
+        resetQuiz2();
+      }
+    }
+
+    // Fungsi untuk memuat pertanyaan Quiz Sistem Komputer
+    function loadQuestion1() {
+      const currentQuestion = questionsSistemKomputer[currentQuestionIndex1];
+      questionEl1.textContent = currentQuestion.question;
+      optionsEl1.innerHTML = '';
+      selectedOption1 = null;
+      nextBtn1.style.display = 'none';
+
+      currentQuestion.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        optionEl.addEventListener('click', () => selectOption1(optionEl, index));
+        optionsEl1.appendChild(optionEl);
+      });
+    }
+
+    // Fungsi untuk memilih opsi Quiz Sistem Komputer
+    function selectOption1(optionEl, index) {
+      if (selectedOption1 !== null) return;
+      selectedOption1 = index;
+      const currentQuestion = questionsSistemKomputer[currentQuestionIndex1];
+      const options = optionsEl1.querySelectorAll('.option');
+
+      options.forEach((opt, i) => {
+        if (i === currentQuestion.answer) {
+          opt.classList.add('correct');
+        } else if (i === index) {
+          opt.classList.add('incorrect');
+        }
+      });
+
+      if (index === currentQuestion.answer) {
+        score1++;
+        scoreEl1.textContent = `Skor: ${score1}`;
+      }
+
+      nextBtn1.style.display = 'inline-block';
+    }
+
+    // Fungsi untuk pertanyaan berikutnya Quiz Sistem Komputer
+    function nextQuestion1() {
+      currentQuestionIndex1++;
+      if (currentQuestionIndex1 < questionsSistemKomputer.length) {
+        loadQuestion1();
+      } else {
+        showResult1();
+      }
+    }
+
+    // Fungsi untuk menampilkan hasil Quiz Sistem Komputer
+    function showResult1() {
+      questionEl1.textContent = `Quiz selesai! Skor akhir Anda: ${score1}/${questionsSistemKomputer.length}`;
+      optionsEl1.innerHTML = '';
+      nextBtn1.style.display = 'none';
+      restartBtn1.style.display = 'inline-block';
+    }
+
+    // Fungsi untuk reset Quiz Sistem Komputer
+    function resetQuiz1() {
+      currentQuestionIndex1 = 0;
+      score1 = 0;
+      scoreEl1.textContent = 'Skor: 0';
+      restartBtn1.style.display = 'none';
+      startBtn1.style.display = 'inline-block';
+      questionEl1.textContent = 'Pertanyaan akan muncul di sini.';
+      optionsEl1.innerHTML = '';
+    }
+
+    // Fungsi untuk memuat pertanyaan Quiz Jaringan Komputer
+    function loadQuestion2() {
+      const currentQuestion = questionsJaringanKomputer[currentQuestionIndex2];
+      questionEl2.textContent = currentQuestion.question;
+      optionsEl2.innerHTML = '';
+      selectedOption2 = null;
+      nextBtn2.style.display = 'none';
+
+      currentQuestion.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        optionEl.addEventListener('click', () => selectOption2(optionEl, index));
+        optionsEl2.appendChild(optionEl);
+      });
+    }
+
+    // Fungsi untuk memilih opsi Quiz Jaringan Komputer
+    function selectOption2(optionEl, index) {
+      if (selectedOption2 !== null) return;
+      selectedOption2 = index;
+      const currentQuestion = questionsJaringanKomputer[currentQuestionIndex2];
+      const options = optionsEl2.querySelectorAll('.option');
+
+      options.forEach((opt, i) => {
+        if (i === currentQuestion.answer) {
+          opt.classList.add('correct');
+        } else if (i === index) {
+          opt.classList.add('incorrect');
+        }
+      });
+
+      if (index === currentQuestion.answer) {
+        score2++;
+        scoreEl2.textContent = `Skor: ${score2}`;
+      }
+
+      nextBtn2.style.display = 'inline-block';
+    }
+
+    // Fungsi untuk pertanyaan berikutnya Quiz Jaringan Komputer
+    function nextQuestion2() {
+      currentQuestionIndex2++;
+      if (currentQuestionIndex2 < questionsJaringanKomputer.length) {
+        loadQuestion2();
+      } else {
+        showResult2();
+      }
+    }
+
+    // Fungsi untuk menampilkan hasil Quiz Jaringan Komputer
+    function showResult2() {
+      questionEl2.textContent = `Quiz selesai! Skor akhir Anda: ${score2}/${questionsJaringanKomputer.length}`;
+      optionsEl2.innerHTML = '';
+      nextBtn2.style.display = 'none';
+      restartBtn2.style.display = 'inline-block';
+    }
+
+    // Fungsi untuk reset Quiz Jaringan Komputer
+    function resetQuiz2() {
+      currentQuestionIndex2 = 0;
+      score2 = 0;
+      scoreEl2.textContent = 'Skor: 0';
+      restartBtn2.style.display = 'none';
+      startBtn2.style.display = 'inline-block';
+      questionEl2.textContent = 'Pertanyaan akan muncul di sini.';
+      optionsEl2.innerHTML = '';
+    }
+
+    // Event Listeners untuk tombol quiz selection
+    quiz1Btn.addEventListener('click', () => selectQuiz(1));
+    quiz2Btn.addEventListener('click', () => selectQuiz(2));
+
+    // Event Listeners untuk Quiz Sistem Komputer
+    startBtn1.addEventListener('click', () => {
+      startBtn1.style.display = 'none';
+      loadQuestion1();
+    });
+
+    nextBtn1.addEventListener('click', nextQuestion1);
+    restartBtn1.addEventListener('click', resetQuiz1);
+
+    // Event Listeners untuk Quiz Jaringan Komputer
+    startBtn2.addEventListener('click', () => {
+      startBtn2.style.display = 'none';
+      loadQuestion2();
+    });
+
+    nextBtn2.addEventListener('click', nextQuestion2);
+    restartBtn2.addEventListener('click', resetQuiz2);
+
+    // Inisialisasi: tampilkan Quiz Sistem Komputer sebagai default
+    selectQuiz(1);
+  </script>
+</body>
+</html>

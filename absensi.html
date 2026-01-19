@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absensi - Media Pembelajaran Informatika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset dan base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #4C585B;
+      background: linear-gradient(to bottom, #F4EDD3, #A5BFCC);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header dan Navigasi */
+    header {
+      background-color: #F9F3EF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4C585B;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav a:hover {
+      background-color: #A5BFCC;
+      color: #F9F3EF;
+      transform: scale(1.05);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .absensi-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #4C585B;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .absensi-description {
+      font-size: 1.1rem;
+      color: #7E99A3;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .absensi-form {
+      background-color: #F9F3EF;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #4C585B;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #A5BFCC;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #7E99A3;
+      box-shadow: 0 0 5px rgba(126, 153, 163, 0.5);
+    }
+
+    .submit-button {
+      background-color: #4C585B;
+      color: #F9F3EF;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      width: 100%;
+    }
+
+    .submit-button:hover {
+      background-color: #7E99A3;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .absensi-list {
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .absensi-list h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #4C585B;
+    }
+
+    .absensi-item {
+      background-color: #F9F3EF;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #F9F3EF;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #7E99A3;
+      border-top: 1px solid #A5BFCC;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      .absensi-title {
+        font-size: 2rem;
+      }
+
+      .absensi-description {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .absensi-form {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="absensi.html">🧾 Absensi</a></li>
+        <li><a href="tujuan.html">🎯 Tujuan Pembelajaran</a></li>
+        <li><a href="materi.html">📘 Materi</a></li>
+        <li><a href="tugas.html">🧩 Tugas</a></li>
+        <li><a href="game.html">🎮 Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="absensi-title">Absensi Media Pembelajaran Informatika</h1>
+    <p class="absensi-description">
+      Catat kehadiran Anda dalam sesi pembelajaran Media Pembelajaran Informatika. Isi formulir di bawah ini untuk mencatat absensi harian Anda.
+      Data absensi akan disimpan secara lokal di browser Anda.
+    </p>
+
+    <form class="absensi-form" id="absensiForm">
+      <div class="form-group">
+        <label for="nama">Nama Lengkap:</label>
+        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda">
+      </div>
+      <div class="form-group">
+        <label for="tanggal">Tanggal:</label>
+        <input type="date" id="tanggal" name="tanggal" required>
+      </div>
+      <div class="form-group">
+        <label for="status">Status Kehadiran:</label>
+        <select id="status" name="status" required>
+          <option value="">Pilih Status</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+          <option value="Sakit">Sakit</option>
+          <option value="Izin">Izin</option>
+        </select>
+      </div>
+      <button type="submit" class="submit-button">Catat Absensi</button>
+    </form>
+
+    <div class="absensi-list">
+      <h3>Riwayat Absensi</h3>
+      <div id="absensiContainer">
+        <!-- Riwayat absensi akan ditampilkan di sini -->
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 | Media Pembelajaran Informatika - Sistem Komputer & Jaringan Komputer dan Internet by Thomas Pantur</p>
+  </footer>
+
+  <script>
+    // Fungsi untuk menyimpan dan menampilkan absensi
+    function loadAbsensi() {
+      const absensi = JSON.parse(localStorage.getItem('absensi')) || [];
+      const container = document.getElementById('absensiContainer');
+      container.innerHTML = '';
+      absensi.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'absensi-item';
+        div.innerHTML = `<strong>${item.nama}</strong> - ${item.tanggal} - Status: ${item.status}`;
+        container.appendChild(div);
+      });
+    }
+
+    // Event submit form
+    document.getElementById('absensiForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nama = document.getElementById('nama').value;
+      const tanggal = document.getElementById('tanggal').value;
+      const status = document.getElementById('status').value;
+
+      const absensi = JSON.parse(localStorage.getItem('absensi')) || [];
+      absensi.push({ nama, tanggal, status });
+      localStorage.setItem('absensi', JSON.stringify(absensi));
+
+      alert('Absensi berhasil dicatat!');
+      this.reset();
+      loadAbsensi();
+    });
+
+    // Load absensi saat halaman dimuat
+    window.addEventListener('load', loadAbsensi);
+  </script>
+</body>
+</html>

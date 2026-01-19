@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id"> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tugas - Media Informatika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset dan base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #4C585B;
+      background: linear-gradient(to bottom, #F4EDD3, #A5BFCC);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header dan Navigasi */
+    header {
+      background-color: #F9F3EF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4C585B;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav a:hover {
+      background-color: #A5BFCC;
+      color: #F9F3EF;
+      transform: scale(1.05);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tugas-selection {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tugas-btn {
+      background-color: #4C585B;
+      color: #F9F3EF;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tugas-btn:hover {
+      background-color: #7E99A3;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .tugas-btn.active {
+      background-color: #2C3E50;
+      transform: scale(1.05);
+    }
+
+    .tugas-section {
+      background-color: #F9F3EF;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      width: 100%;
+      display: none;
+    }
+
+    .tugas-section.active {
+      display: block;
+    }
+
+    .tugas-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4C585B;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .tugas-subtitle {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #4C585B;
+      margin: 1.5rem 0 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #A5BFCC;
+    }
+
+    .tugas-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .tugas-item h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #4C585B;
+      margin-bottom: 0.5rem;
+    }
+
+    .tugas-item p, .tugas-item ul, .tugas-item ol {
+      font-size: 1rem;
+      color: #7E99A3;
+      line-height: 1.6;
+    }
+
+    .tugas-item ul, .tugas-item ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tugas-item li {
+      margin-bottom: 0.5rem;
+    }
+
+    .deadline {
+      background-color: #F4EDD3;
+      padding: 1rem;
+      border-radius: 10px;
+      margin: 1rem 0;
+      border-left: 4px solid #4C585B;
+    }
+
+    .deadline p {
+      color: #4C585B;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #F9F3EF;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #7E99A3;
+      border-top: 1px solid #A5BFCC;
+    }
+
+    /* Responsivitas */
+    @media (max-width: 768px) {
+      .tugas-title {
+        font-size: 1.3rem;
+      }
+
+      .tugas-selection {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .tugas-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+        <li><a href="absensi.html">🧾 Absensi</a></li>
+        <li><a href="tujuan.html">🎯 Tujuan Pembelajaran</a></li>
+        <li><a href="materi.html">📘 Materi</a></li>
+        <li><a href="tugas.html">🧩 Tugas</a></li>
+        <li><a href="game.html">🎮 Game</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="tugas-selection">
+      <button class="tugas-btn active" id="tugas1-btn">💻 Tugas Sistem Komputer</button>
+      <button class="tugas-btn" id="tugas2-btn">🌐 Tugas Jaringan Komputer</button>
+    </div>
+
+    <!-- Tugas Sistem Komputer -->
+    <div class="tugas-section active" id="tugas1-section">
+      <h2 class="tugas-title">🧩 Tugas Pembelajaran Sistem Komputer</h2>
+
+      <div class="deadline">
+        <p>📅 Deadline: 22 Januari 2026 | ⏰ Waktu: 1 Minggu</p>
+      </div>
+
+      <div class="tugas-item">
+        <h3 class="tugas-subtitle">📝 TUGAS MANDIRI</h3>
+        <p><strong>Topik: Pemahaman Dasar Sistem Komputer</strong></p>
+        <ol>
+          <li>Jelaskan pengertian perangkat keras (hardware) dan sebutkan minimal 5 contohnya beserta fungsinya.</li>
+          <li>Jelaskan pengertian perangkat lunak (software) dan bedakan antara system software dan application software.</li>
+          <li>Buat bagan hubungan antara hardware, software, dan brainware dalam sistem komputer, lalu jelaskan alur kerjanya secara singkat.</li>
+          <li>Cari dan tulis spesifikasi komputer/laptop yang kamu gunakan, lalu jelaskan fungsi dari masing-masing komponennya (CPU, RAM, HDD/SSD, GPU, dll).</li>
+          <li>Tuliskan 3 contoh masalah yang sering terjadi pada perangkat keras dan cara mengatasinya.</li>
+        </ol>
+      </div>
+
+      <div class="tugas-item">
+        <h3 class="tugas-subtitle">🤝 TUGAS KELOMPOK</h3>
+        <p><strong>Topik: Penerapan Sistem Komputer dalam Kehidupan</strong></p>
+        <ul>
+          <li>Buat poster digital yang menjelaskan perbedaan dan hubungan antara hardware, software, dan brainware dalam sistem komputer.</li>
+          <li>Lakukan observasi di sekolah atau rumah untuk mengidentifikasi 3 jenis perangkat keras dan perangkat lunak yang sering digunakan, lalu buat tabel perbandingan fungsi dan manfaatnya.</li>
+          <li>Rancang diagram sistem komputer sederhana (misalnya sistem kasir, sistem absensi, atau laboratorium komputer) dan jelaskan komponen hardware dan software yang dibutuhkan.</li>
+          <li>Buat video pendek (2–3 menit) yang menjelaskan proses kerja komputer dari input hingga output menggunakan bahasa sendiri.</li>
+          <li>Presentasikan hasil proyek kelompok kalian di depan kelas dengan menggunakan media presentasi (PowerPoint, Canva, atau HTML sederhana). Sertakan refleksi: "Mengapa pemahaman sistem komputer penting dalam dunia kerja digital?"</li>
+        </ul>
+      </div>
+
+      <div class="tugas-item">
+        <h3 class="tugas-subtitle">📤 Pengumpulan Tugas</h3>
+        <ul>
+          <li>Format file: PDF untuk tugas mandiri, ZIP untuk tugas kelompok</li>
+          <li>Nama file: Tugas1_Nama_Kelas.pdf</li>
+          <li>Kirim ke: classroom.example.com</li>
+          <li>Pastikan file telah di-upload sebelum deadline</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tugas Jaringan Komputer -->
+    <div class="tugas-section" id="tugas2-section">
+      <h2 class="tugas-title">🧩 Tugas Pembelajaran Jaringan Komputer</h2>
+
+      <div class="deadline">
+        <p>📅 Deadline: 29 Januari 2026 | ⏰ Waktu: 2 Minggu</p>
+      </div>
+
+      <div class="tugas-item">
+        <h3 class="tugas-subtitle">📝 TUGAS MANDIRI</h3>
+        <p><strong>Topik: Konsep Dasar Jaringan Komputer</strong></p>
+        <ol>
+          <li>Jelaskan pengertian jaringan komputer dan sebutkan 5 manfaat utama penggunaan jaringan komputer dalam kehidupan sehari-hari.</li>
+          <li>Buat tabel perbandingan antara LAN, MAN, dan WAN mencakup: cakupan area, kecepatan, biaya, dan contoh penerapan.</li>
+          <li>Identifikasi dan gambarkan topologi jaringan yang digunakan di sekolah/rumah Anda, jelaskan kelebihan dan kekurangannya.</li>
+          <li>Sebutkan 5 perangkat jaringan beserta fungsinya (router, switch, hub, modem, access point).</li>
+          <li>Jelaskan perbedaan antara TCP dan UDP, serta berikan contoh aplikasi yang menggunakan masing-masing protokol tersebut.</li>
+        </ol>
+      </div>
+
+      <div class="tugas-item">
+        <h3 class="tugas-subtitle">🤝 TUGAS KELOMPOK</h3>
+        <p><strong>Topik: Perancangan Jaringan Sederhana</strong></p>
+        <ul>
+          <li>Rancang jaringan komputer untuk sebuah warnet kecil dengan 10 komputer. Sertakan diagram jaringan lengkap dengan semua perangkat yang diperlukan.</li>
+          <li>Hitung estimasi biaya pembangunan jaringan tersebut dengan membuat rincian kebutuhan perangkat dan kabel.</li>
+          <li>Buat simulasi konfigurasi IP address untuk seluruh perangkat dalam jaringan menggunakan subnetting kelas C.</li>
+          <li>Identifikasi 5 ancaman keamanan jaringan yang mungkin terjadi dan buat rencana pencegahan sederhana.</li>
+          <li>Buat presentasi tentang perkembangan jaringan komputer dari masa ke masa (dari ARPANET sampai 5G).</li>
+        </ul>
+      </div>
+
+      <div class="tugas-item">
+        <h3 class="tugas-subtitle">🔧 TUGAS PRAKTIKUM</h3>
+        <p><strong>Topik: Konfigurasi Jaringan Dasar</strong></p>
+        <ol>
+          <li>Lakukan praktikum membuat kabel jaringan straight-through dan cross-over, sertakan foto proses dan hasilnya.</li>
+          <li>Konfigurasi IP address statis pada komputer/laptop Anda dan buat dokumentasi langkah-langkahnya.</li>
+          <li>Uji koneksi jaringan menggunakan command ping dan tracert ke beberapa website, analisis hasilnya.</li>
+          <li>Buat jaringan ad-hoc sederhana antara 2 perangkat dan transfer file melalui jaringan tersebut.</li>
+          <li>Instal dan konfigurasi aplikasi network monitoring sederhana (seperti Wireshark atau NetSpot).</li>
+        </ol>
+      </div>
+
+      <div class="tugas-item">
+        <h3 class="tugas-subtitle">📤 Pengumpulan Tugas</h3>
+        <ul>
+          <li>Format file: PDF untuk laporan, ZIP untuk dokumentasi praktikum</li>
+          <li>Nama file: Tugas2_Nama_Kelas.zip</li>
+          <li>Kirim ke: classroom.example.com</li>
+          <li>Video presentasi maksimal 10 menit</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 | Media Pembelajaran Informatika - Sistem Komputer & Jaringan Komputer dan Internet by Thomas Pantur</p>
+  </footer>
+
+  <script>
+    // Elemen DOM untuk tombol tugas
+    const tugas1Btn = document.getElementById('tugas1-btn');
+    const tugas2Btn = document.getElementById('tugas2-btn');
+    
+    // Elemen DOM untuk section tugas
+    const tugas1Section = document.getElementById('tugas1-section');
+    const tugas2Section = document.getElementById('tugas2-section');
+
+    // Fungsi untuk menampilkan tugas yang dipilih
+    function showTugas(tugasNumber) {
+      // Sembunyikan semua section
+      tugas1Section.classList.remove('active');
+      tugas2Section.classList.remove('active');
+      
+      // Hapus status aktif dari semua tombol
+      tugas1Btn.classList.remove('active');
+      tugas2Btn.classList.remove('active');
+      
+      // Tampilkan section yang dipilih
+      if (tugasNumber === 1) {
+        tugas1Section.classList.add('active');
+        tugas1Btn.classList.add('active');
+      } else {
+        tugas2Section.classList.add('active');
+        tugas2Btn.classList.add('active');
+      }
+    }
+
+    // Event Listeners untuk tombol tugas
+    tugas1Btn.addEventListener('click', () => showTugas(1));
+    tugas2Btn.addEventListener('click', () => showTugas(2));
+
+    // Inisialisasi: tampilkan tugas 1 sebagai default
+    showTugas(1);
+  </script>
+</body>
+</html>
